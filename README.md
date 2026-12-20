@@ -69,3 +69,5 @@ docker run -d --name christmas-message-board -p 3000:3000 \
 ```
 
 打开 http://localhost:3000 即可。
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
