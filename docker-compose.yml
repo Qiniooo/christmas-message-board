@@ -1,0 +1,23 @@
+services:
+  board:
+    build: .
+    container_name: christmas-message-board
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.5
+    ports:
+      - "3000:3000"
+    environment:
+      # 管理员令牌：删留言时要输这个，部署前改掉
+      ADMIN_TOKEN: "change-me"
+      SITE_TITLE: "圣诞留言板"
+      CLUB_NAME: ""
+      SUBTITLE: "把想说的话，挂到圣诞树上"
+      # MAX_NAME_LENGTH: "20"
+      # MAX_CONTENT_LENGTH: "200"
+      # POST_LIMIT_PER_MINUTE: "5"
+    volumes:
+      - board-data:/data
+
+volumes:
+  board-data:

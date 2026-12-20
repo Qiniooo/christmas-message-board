@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "fastify": "^5.0.0"
+  },
+  "description": "圣诞留言板：挂饰留言、点赞、敏感词打码，Fastify + SQLite 单容器部署",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "main": "server.js",
+  "name": "christmas-message-board",
+  "private": false,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0",
+  "license": "MIT"
+}

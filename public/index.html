@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>圣诞留言板</title>
+<link rel="stylesheet" href="/style.css?v=20261220g">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+</head>
+<body class="sheet-peek">
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="app">
+  <header class="hero">
+    <div class="hero-text">
+      <p class="club" id="clubName"></p>
+      <h1 id="siteTitle">圣诞留言板</h1>
+      <p class="subtitle"><span id="subtitle">把想说的话，挂到圣诞树上</span><br><span class="countdown" id="countdown"></span></p>
+      <p class="tree-count" id="treeCount">🎄 树上已挂 0 颗</p>
+    </div>
+    <div class="tree-wrap" aria-label="圣诞树，最新留言会变成树上的挂饰">
+      <svg class="pine" viewBox="0 0 300 380" aria-hidden="true">
+        <defs>
+          <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2f8560"/>
+            <stop offset="0.55" stop-color="#1e6046"/>
+            <stop offset="1" stop-color="#123f30"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+            <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.32"/>
+            <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="150" cy="185" rx="145" ry="175" fill="url(#glow)"/>
+        <rect x="137" y="332" width="26" height="38" rx="5" fill="#5d3a22"/>
+        <g fill="url(#pineGrad)">
+          <path d="M150 22 L188 92 Q169 80 150 90 Q131 80 112 92 Z"/>
+          <path d="M150 66 L214 152 Q182 136 150 148 Q118 136 86 152 Z"/>
+          <path d="M150 116 L238 218 Q194 198 150 212 Q106 198 62 218 Z"/>
+          <path d="M150 172 L260 290 Q205 266 150 282 Q95 266 40 290 Z"/>
+          <path d="M150 232 L278 350 Q214 322 150 340 Q86 322 22 350 Z"/>
+        </g>
+        <g fill="none" stroke="#0e3326" stroke-width="3" stroke-linecap="round" opacity="0.5">
+          <path d="M126 88 q24 10 48 0"/><path d="M104 146 q46 16 92 0"/>
+          <path d="M84 212 q66 20 132 0"/><path d="M64 284 q86 24 172 0"/>
+        </g>
+        <g fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+          <path d="M112 104 Q150 126 188 104"/>
+          <path d="M88 168 Q150 196 212 168"/>
+          <path d="M64 238 Q150 272 236 238"/>
+          <path d="M44 308 Q150 346 256 308"/>
+        </g>
+        <path d="M150 2 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2 Z" fill="#f2c14e" stroke="#ffe9a8" stroke-width="1.5"/>
+      </svg>
+      <div class="tree" id="tree"></div>
+    </div>
+    <div class="blessing-overlay" id="blessingOverlay" hidden>
+      <div class="blessing card" id="blessing">
+        <p class="blessing-who" id="blessingWho"></p>
+        <p class="blessing-what" id="blessingWhat"></p>
+        <button type="button" class="exit-btn" id="blessingClose">✕ 关闭</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="right">
+    <button type="button" class="sheet-handle" id="sheetHandle" aria-label="上拉呼出留言栏，下拉看圣诞树"><span class="handle-bar"></span><span id="handleText">上拉看完整留言</span></button>
+  <section class="composer card">
+    <form id="form">
+      <div class="row">
+        <input id="name" type="text" placeholder="昵称" autocomplete="nickname" required>
+        <div id="colorRow" class="color-row" role="radiogroup" aria-label="挂饰颜色"></div>
+      </div>
+      <div class="row">
+        <textarea id="content" rows="2" placeholder="圣诞快乐！想说的话写在这里……" required></textarea>
+        <button type="submit" id="submitBtn">挂上去 🎄</button>
+      </div>
+      <p class="form-msg"><span id="formMsg" role="status"></span><span class="counter" id="counter"></span></p>
+    </form>
+  </section>
+
+  <section class="wall card">
+    <div class="wall-head">
+      <h2>留言墙 <span class="count" id="count"></span></h2>
+      <button type="button" class="ghost" id="adminBtn">管理员</button>
+    </div>
+    <div id="pendingBox" class="pending-box" hidden></div>
+    <div id="messages" class="messages"></div>
+    <p class="empty" id="empty" hidden>树上还空着，第一颗挂饰等你来挂。</p>
+  </section>
+  </div>
+</div>
+
+<script src="/app.js?v=20261220g"></script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+:root {
+  --night: #0b1f1a;
+  --night-2: #10312a;
+  --pine: #1d5c46;
+  --gold: #f2c14e;
+  --red: #d64545;
+  --cream: #fff7e8;
+  --muted: #c4dcd0;
+  --glass: rgba(255, 247, 232, 0.08);
+  --border: rgba(255, 247, 232, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -100px, var(--night-2), var(--night));
+  color: var(--cream);
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  width: min(780px, 96vw);
+  margin: 0 auto;
+  padding: 14px 0 calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- 头部 ---------- */
+.hero {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 4vw, 40px);
+}
+
+.hero-text { text-align: left; }
+
+.right {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.right > .card { position: relative; z-index: 1; }
+
+.club {
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin: 0;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 2px 0 0;
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.15;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.subtitle { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+.countdown { color: var(--gold); }
+
+/* ---------- 圣诞树 ---------- */
+.tree-wrap {
+  position: relative;
+  margin: 10px auto 0;
+  width: min(210px, 42vw); flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.star {
+  color: var(--gold);
+  font-size: 24px;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(242, 193, 78, 0.8);
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { transform: scale(1); opacity: 0.85; }
+  to { transform: scale(1.15); opacity: 1; }
+}
+
+.pine { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 28px rgba(0,0,0,0.45)); }
+
+.tree {
+  position: absolute;
+  inset: 0;
+}
+
+.trunk {
+  width: 24px;
+  height: 20px;
+  background: rgba(107, 66, 38, 0.9);
+  border-radius: 0 0 6px 6px;
+}
+
+.ornament {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+
+.ornament:hover { transform: translate(-50%, -50%) scale(1.35); }
+
+/* ---------- 半透明卡片 ---------- */
+.card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+
+.composer {
+  flex: none;
+  border-radius: 18px 18px 0 0;
+  border-bottom: none;
+  padding-bottom: 10px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.row + .row { margin-top: 10px; align-items: stretch; }
+
+input[type="text"], textarea {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--cream);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+input[type="text"] { width: 150px; flex: none; }
+textarea { flex: 1; resize: none; min-width: 0; }
+
+input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+.color-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.85;
+}
+
+.swatch[aria-checked="true"] { border-color: var(--cream); transform: scale(1.12); opacity: 1; }
+
+button[type="submit"] {
+  flex: none;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(214, 69, 69, 0.92), rgba(176, 46, 46, 0.92));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[type="submit"]:disabled { opacity: 0.55; cursor: wait; }
+
+.form-msg {
+  display: flex;
+  justify-content: space-between;
+  min-height: 1.1em;
+  margin: 6px 2px 0;
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.counter { color: var(--muted); }
+
+/* ---------- 留言墙（占满剩余一屏，内部滚动） ---------- */
+.wall {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 0 18px 18px;
+  border-top: 1px solid rgba(255, 247, 232, 0.1);
+}
+
+.wall-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+
+h2 { margin: 0; font-size: 19px; }
+.count { color: var(--muted); font-size: 14px; font-weight: 400; }
+
+.ghost {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 13px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.ghost.active { color: var(--gold); border-color: var(--gold); }
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  align-content: start;
+  margin-top: 12px;
+  padding-right: 2px;
+}
+
+.messages::-webkit-scrollbar { display: none; }
+
+.msg {
+  background: rgba(255, 247, 232, 0.07);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--red);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.msg.flash { outline: 2px solid var(--gold); }
+.msg .who { font-weight: 700; font-size: 14px; }
+.msg .what { white-space: pre-wrap; word-break: break-word; line-height: 1.5; flex: 1; font-size: 15px; }
+.msg .meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+
+.like, .del {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 3px 11px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.like.liked { color: var(--gold); border-color: var(--gold); }
+.del { color: #ff9a9a; border-color: rgba(255, 154, 154, 0.4); margin-left: auto; }
+
+.empty { color: var(--muted); text-align: center; padding: 18px 0; margin: 0; }
+
+.foot {
+  flex: none;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0 0;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 24px; }
+  .subtitle { font-size: 12px; }
+  .club { font-size: 10px; letter-spacing: 0.22em; }
+  input[type="text"] { width: 92px; }
+  .row { flex-wrap: wrap; }
+  button[type="submit"] { padding: 10px 14px; }
+  .messages { grid-template-columns: 1fr; }
+  .card { padding: 12px; }
+}
+
+
+/* ---------- 挂饰名字 + 点开看完整圣诞树 ---------- */
+.ornament-name {
+  position: absolute;
+  left: 130%;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--cream);
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  padding: 2px 6px;
+  pointer-events: none;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blessing {
+  margin-top: 14px;
+  text-align: center;
+  width: min(520px, 92vw);
+}
+
+.blessing-who { color: var(--gold); font-weight: 700; margin: 0 0 6px; }
+.blessing-what { white-space: pre-wrap; word-break: break-word; line-height: 1.6; margin: 0 0 12px; font-size: 17px; }
+
+body.tree-full .right { display: none; }
+body.tree-full .hero {
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+body.tree-full .tree-wrap { width: min(440px, 88vw, 62dvh); }
+body.tree-full .ornament { width: 20px; height: 20px; }
+body.tree-full .ornament-name { font-size: 12px; }
+
+
+/* ---------- 平滑缩放 + 挂饰计数 ---------- */
+.tree-count {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(242, 193, 78, 0.16);
+  border: 1px solid rgba(242, 193, 78, 0.45);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tree-wrap { transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.hero { transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.right {
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    flex 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.tree-full .right {
+  display: flex;
+  flex: 0.0001;
+  opacity: 0;
+  transform: translateY(26px) scale(0.97);
+  pointer-events: none;
+}
+
+.blessing { animation: blessing-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes blessing-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ornament { transition: transform 0.2s ease, width 0.4s ease, height 0.4s ease; }
+
+
+/* ---------- 双列紧凑留言 + 明显退出按钮 ---------- */
+.messages { grid-template-columns: 1fr 1fr; gap: 8px; }
+.msg { padding: 9px 11px; gap: 3px; border-top-width: 3px; }
+.msg .who { font-size: 13px; }
+.msg .what { font-size: 14px; line-height: 1.4; }
+.msg .meta { font-size: 11px; }
+.like, .del { padding: 2px 9px; font-size: 12px; }
+
+.exit-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 26px;
+  background: linear-gradient(135deg, #d64545, #b02e2e);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(214, 69, 69, 0.45);
+}
+
+.exit-btn:active { transform: scale(0.97); }
+
+
+/* ---------- 底部抽屉：上滑看树，上拉呼出 UI ---------- */
+.app { padding-bottom: 76px; }
+.hero { flex: 1; min-height: 0; }
+.tree-wrap { width: min(330px, 76vw, 50dvh); }
+
+.right {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(780px, 97vw);
+  height: 66dvh;
+  z-index: 5;
+  border-radius: 22px 22px 0 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.4);
+}
+
+body.sheet-collapsed .right {
+  transform: translate(-50%, calc(100% - 62px));
+}
+
+.sheet-handle {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  border: 0;
+  background: rgba(10, 28, 23, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 0 7px;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-radius: 22px 22px 0 0;
+}
+
+.handle-bar {
+  width: 52px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 247, 232, 0.55);
+}
+
+body.tree-full .right { display: flex; flex: none; opacity: 1; pointer-events: auto; }
+body.tree-full .tree-wrap { width: min(400px, 86vw, 56dvh); }
+.blessing { margin-bottom: 8px; }
+
+
+/* ---------- 退出按钮固定顶部，祝福卡不被浏览器栏挡 ---------- */
+.exit-btn {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 14px;
+  z-index: 20;
+}
+
+body.tree-full .tree-wrap { width: min(320px, 78vw, 44dvh); }
+body.tree-full .hero { justify-content: flex-start; padding-top: 8px; }
+.blessing {
+  background: rgba(16, 49, 42, 0.88);
+  border-color: rgba(242, 193, 78, 0.55);
+  margin-bottom: 84px;
+  max-height: 30dvh;
+  overflow-y: auto;
+}
+.blessing-what { font-size: 18px; }
+
+
+/* ---------- 默认半开：留言板 + 圣诞树 ---------- */
+body.sheet-peek .right {
+  transform: translate(-50%, calc(100% - 272px));
+}
+
+
+.like.pop { animation: like-pop 0.35s ease; }
+@keyframes like-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.like.liked { background: rgba(214, 69, 69, 0.28); color: #ffb3b3; border-color: rgba(255, 154, 154, 0.7); }
+
+
+/* ---------- 祝福居中弹窗 ---------- */
+.blessing-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 18, 14, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.blessing-overlay[hidden] { display: none; }
+.blessing {
+  width: min(420px, 88vw);
+  margin: 0;
+  max-height: 70dvh;
+  overflow-y: auto;
+  text-align: center;
+  animation: blessing-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes blessing-pop {
+  from { opacity: 0; transform: scale(0.88) translateY(14px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.blessing .exit-btn { position: static; padding: 9px 24px; font-size: 15px; }
+body.tree-full .right { transform: translate(-50%, calc(100% - 62px)); }
+
+
+/* ---------- 头部排版修复：文字不再被树挤压 ---------- */
+.hero-text { flex: 1 1 auto; min-width: 190px; }
+.tree-wrap { width: min(300px, 44vw, 46dvh); }
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 6px;
+  }
+  .hero-text { text-align: center; min-width: 0; }
+  .club { letter-spacing: 0.3em; }
+  h1 { font-size: 30px; white-space: nowrap; }
+  .subtitle { font-size: 13px; }
+  .subtitle br { display: none; }
+  .countdown::before { content: ' · '; }
+  .tree-count { margin-top: 6px; }
+  .tree-wrap { width: min(250px, 62vw, 38dvh); margin-top: 2px; }
+}
+.right.dragging { transition: none; }
+
+
+/* ---------- 整页一直往下滑动：取消抽屉与内部滚动 ---------- */
+body { overflow-y: auto; }
+.app {
+  height: auto;
+  min-height: 100dvh;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+.hero { flex: none; }
+.right {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none !important;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+body.sheet-peek .right, body.sheet-collapsed .right, body.tree-full .right {
+  transform: none !important;
+}
+.sheet-handle { display: none; }
+.wall { flex: none; }
+.messages {
+  flex: none;
+  overflow: visible;
+  max-height: none;
+}
+
+
+/* ---------- 树做高一点 ---------- */
+.tree-wrap { width: min(360px, 82vw); }
+@media (max-width: 640px) {
+  .tree-wrap { width: min(340px, 84vw); }
+}
+
+
+/* ---------- 页头只留倒计时和颗数 ---------- */
+.club, h1, #subtitle { display: none; }
+.subtitle { margin: 0; font-size: 15px; }
+.countdown::before { content: '' !important; }
+.hero { padding-top: 10px; }
+
+
+/* ---------- 长文字折叠 ---------- */
+.msg .who {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.msg .what.folded {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fold-btn {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--gold);
+  font-size: 13px;
+  cursor: pointer;
+}
+.ornament-name { max-width: 64px; }
+.ornament-name.left {
+  left: auto;
+  right: 130%;
+}
+
+
+/* ---------- 待审核区 ---------- */
+.pending-box {
+  border: 1px dashed rgba(242, 193, 78, 0.6);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pending-box[hidden] { display: none; }
+.pending-head { margin: 0; color: var(--gold); font-weight: 700; font-size: 14px; }
+.pending-row { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.pending-row span { flex: 1; word-break: break-word; }
+
+
+/* ---------- 浮窗退出动画 ---------- */
+.blessing-overlay { transition: opacity 0.26s ease; }
+.blessing-overlay.closing { opacity: 0; }
+.blessing-overlay.closing .blessing {
+  animation: blessing-out 0.26s cubic-bezier(0.55, 0, 0.55, 0.2) both;
+}
+@keyframes blessing-out {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.9) translateY(16px); }
+}
+
+
+/* ---------- 有留言的挂饰高亮 ---------- */
+.ornament {
+  width: 19px;
+  height: 19px;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 233, 168, 0.35), 0 0 18px 4px rgba(255, 209, 102, 0.75);
+  animation: ornament-glow 1.8s ease-in-out infinite alternate;
+  z-index: 2;
+}
+@keyframes ornament-glow {
+  from { box-shadow: 0 0 0 3px rgba(255, 233, 168, 0.3), 0 0 12px 2px rgba(255, 209, 102, 0.55); }
+  to { box-shadow: 0 0 0 4px rgba(255, 233, 168, 0.5), 0 0 22px 7px rgba(255, 209, 102, 0.9); }
+}

@@ -1,0 +1,8 @@
+node_modules
+data
+*.db
+.env
+*.pem
+*.key
+letsencrypt
+.git
