@@ -56,3 +56,16 @@
 | POST | `/api/messages/:id/like` | 点赞 |
 | DELETE | `/api/messages/:id` | 删留言，需请求头 `x-admin-token` |
 | GET | `/healthz` | 健康检查 |
+
+## 直接拉镜像运行
+
+镜像发布在 GHCR（amd64 / arm64 双架构）：
+
+```bash
+docker run -d --name christmas-message-board -p 3000:3000 \
+  -e ADMIN_TOKEN=改成你的口令 \
+  -v board-data:/data \
+  ghcr.io/qiniooo/christmas-message-board:latest
+```
+
+打开 http://localhost:3000 即可。
