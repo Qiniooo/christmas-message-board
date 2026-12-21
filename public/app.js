@@ -262,57 +262,6 @@ $('sheetHandle').addEventListener('click', () => {
   setSheetState(sheetState === 'full' ? 'peek' : 'full');
 });
 
-document.addEventListener('touchmove', (e) => {
-  if (!drag) return;
-  const dy = e.touches[0].clientY - drag.y;
-  if (!drag.inSheet) return;
-  // 完整展开且列表不在顶部：让列表自己滚
-  if (sheetState === 'full' && drag.inMessages && drag.scrollTop > 0) return;
-  if (sheetState === 'full' && drag.inMessages && dy < 0) return;
-  if (Math.abs(dy) < 6 && !drag.active) return;
-  drag.active = true;
-  sheetEl.classList.add('dragging');
-  const visible = Math.min(sheetEl.offsetHeight, Math.max(56, drag.startVisible - dy));
-  applySheetVisible(visible);
-  if (e.cancelable) e.preventDefault();
-}, { passive: false });
-document.addEventListener('touchend', (e) => {
-  if (!drag) return;
-  const dy = e.changedTouches[0].clientY - drag.y;
-  const wasActive = drag.active;
-  const inSheet = drag.inSheet;
-  drag = null;
-  sheetEl.classList.remove('dragging');
-  sheetEl.style.transform = '';
-  if (wasActive) {
-    const visible = Math.min(sheetEl.offsetHeight, Math.max(56, sheetVisiblePx(sheetState) - dy));
-    const states = ['collapsed', 'peek', 'full'];
-    let best = states[0], bestDiff = Infinity;
-    for (const st of states) {
-      const diff = Math.abs(sheetVisiblePx(st) - visible);
-      if (diff < bestDiff) { bestDiff = diff; best = st; }
-    }
-    setSheetState(best);
-    return;
-  }
-  if (Math.abs(dy) < 70) return;
-  if (!inSheet && dy < 0) setSheetState('collapsed');
-  if (!inSheet && dy > 0) setSheetState('full');
-}, { passive: true });
-document.addEventListener('touchend', (e) => {
-  if (touchY === null) return;
-  const dy = e.changedTouches[0].clientY - touchY;
-  touchY = null;
-  if (Math.abs(dy) < 70) return;
-  const inSheet = e.target.closest && e.target.closest('.right');
-  const inMessages = e.target.closest && e.target.closest('.messages');
-  if (dy < 0 && !inSheet) setSheetState('collapsed'); // 树上上滑 -> 只看树
-  if (dy > 0 && !inSheet) setSheetState('full');      // 树上下滑 -> 完整留言
-  if (dy < 0 && inSheet) setSheetState('full');       // 下栏上拉 -> 完整留言
-  // 整个下栏都是下滑判定区（留言列表滚到顶时也算）
-  if (dy > 0 && inSheet && (!inMessages || touchScrollTop <= 0)) setSheetState('collapsed');
-}, { passive: true });
-
 async function loadMessages() {
   const data = await api('/api/messages?limit=200');
   messages = data.messages;

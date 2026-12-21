@@ -1,5 +1,7 @@
 # 圣诞留言板
 
+中文 | [English](README.en.md)
+
 免登录的圣诞树留言板：留言变成树上挂饰，带名字、点赞、敏感词自动打码、管理员删除。单容器部署，数据存 SQLite。
 
 ## 技术选型
@@ -54,6 +56,7 @@
 | GET | `/api/messages?limit=100` | 留言列表，新的在前 |
 | POST | `/api/messages` | 发留言，body 为 `{name, content, color}` |
 | POST | `/api/messages/:id/like` | 点赞 |
+| POST | `/api/messages/:id/unlike` | 取消点赞 |
 | DELETE | `/api/messages/:id` | 删留言，需请求头 `x-admin-token` |
 | GET | `/healthz` | 健康检查 |
 

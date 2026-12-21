@@ -394,7 +394,8 @@ body.tree-full .right {
 
 
 /* ---------- 双列紧凑留言 + 明显退出按钮 ---------- */
-.messages { grid-template-columns: 1fr 1fr; gap: 8px; }
+/* minmax(0,...)：长昵称 nowrap 不会把列撑出屏幕 */
+.messages { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .msg { padding: 9px 11px; gap: 3px; border-top-width: 3px; }
 .msg .who { font-size: 13px; }
 .msg .what { font-size: 14px; line-height: 1.4; }

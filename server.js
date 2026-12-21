@@ -95,22 +95,22 @@ const BLOCKED_WORDS = [
   '钓鱼岛', '南海争端', '武统', '统一台湾', '一国两制', '反送中', '占中',
 ];
 function maskSensitive(text) {
-  let out = text;
+  let out = String(text);
   for (const w of BLOCKED_WORDS) {
     if (!w) continue;
-    out = out.split(w).join('***');
-    const lower = out.toLowerCase();
-    const idx = lower.indexOf(w.toLowerCase());
-    if (idx >= 0 && w !== w.toLowerCase()) out = out.slice(0, idx) + '***' + out.slice(idx + w.length);
+    // 词表全是小写，必须不区分大小写匹配，否则 FUCK / XiJinPing 这类全漏
+    const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    out = out.replace(re, '***');
   }
   out = out.replace(/1[3-9]\d{9}/g, '***********'); // 手机号
   return out;
 }
 
 // ---------- 服务 ----------
-// trustProxy：容器只绑本机、前面是自家 OpenResty 反代，
-// 这样 req.ip 才是访客真实 IP，限频才不会把所有人算成同一个
-const app = Fastify({ logger: true, bodyLimit: 16 * 1024, trustProxy: true });
+// 只信任本机 / 内网反代。trustProxy: true 会采信公网客户端伪造的
+// X-Forwarded-For，换个假 IP 就能绕过限频；直连部署时 req.ip 是真实来源，
+// 前面有本机反代时则取反代传来的访客 IP
+const app = Fastify({ logger: true, bodyLimit: 16 * 1024, trustProxy: 'loopback, uniquelocal' });
 
 app.get('/healthz', async () => ({ ok: true }));
 
